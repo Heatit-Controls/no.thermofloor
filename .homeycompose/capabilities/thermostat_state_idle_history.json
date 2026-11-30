@@ -1,0 +1,17 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Idle history"
+  },
+  "icon": "/assets/thermostat_state.svg",
+  "getable": true,
+  "setable": false,
+  "uiComponent": null,
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "Thermostat became idle"
+  },
+  "insightsTitleFalse": {
+    "en": "Thermostat left idle"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Force heat history"
+  },
+  "icon": "/assets/thermostat_state.svg",
+  "getable": true,
+  "setable": false,
+  "uiComponent": null,
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "Forced heating started"
+  },
+  "insightsTitleFalse": {
+    "en": "Forced heating stopped"
+  }
+}

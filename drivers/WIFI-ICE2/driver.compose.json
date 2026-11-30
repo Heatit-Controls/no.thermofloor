@@ -7,8 +7,39 @@
     "meter_power",
     "measure_power",
     "measure_temperature.external",
+    "measure_temperature.ground",
+    "thermostat_state_IdleHeatAfterrunForceHeat",
+    "thermostat_state_idle_history",
+    "thermostat_state_heating_history",
+    "thermostat_state_afterrun_history",
+    "thermostat_state_force_heat_history",
+    "thermostat_state_humidity",
     "onoff"
   ],
+  "capabilitiesOptions": {
+    "measure_temperature.external": {
+      "title": {
+        "en": "External temperature"
+      }
+    },
+    "measure_temperature.ground": {
+      "title": {
+        "en": "Ground temperature"
+      }
+    },
+    "thermostat_state_idle_history": {
+      "preventTag": true
+    },
+    "thermostat_state_heating_history": {
+      "preventTag": true
+    },
+    "thermostat_state_afterrun_history": {
+      "preventTag": true
+    },
+    "thermostat_state_force_heat_history": {
+      "preventTag": true
+    }
+  },
   "platforms": [
     "local"
   ],
