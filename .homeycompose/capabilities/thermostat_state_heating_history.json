@@ -1,0 +1,17 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Heating history"
+  },
+  "icon": "/assets/thermostat_state.svg",
+  "getable": true,
+  "setable": false,
+  "uiComponent": null,
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "Heating started"
+  },
+  "insightsTitleFalse": {
+    "en": "Heating stopped"
+  }
+}

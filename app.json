@@ -3557,6 +3557,10 @@
         "measure_temperature.external",
         "measure_temperature.ground",
         "thermostat_state_IdleHeatAfterrunForceHeat",
+        "thermostat_state_idle_history",
+        "thermostat_state_heating_history",
+        "thermostat_state_afterrun_history",
+        "thermostat_state_force_heat_history",
         "thermostat_state_humidity",
         "onoff"
       ],
@@ -3570,6 +3574,18 @@
           "title": {
             "en": "Ground temperature"
           }
+        },
+        "thermostat_state_idle_history": {
+          "preventTag": true
+        },
+        "thermostat_state_heating_history": {
+          "preventTag": true
+        },
+        "thermostat_state_afterrun_history": {
+          "preventTag": true
+        },
+        "thermostat_state_force_heat_history": {
+          "preventTag": true
         }
       },
       "platforms": [
@@ -15992,6 +16008,57 @@
         }
       ]
     },
+    "thermostat_state_afterrun_history": {
+      "type": "boolean",
+      "title": {
+        "en": "Afterrun history"
+      },
+      "icon": "/assets/thermostat_state.svg",
+      "getable": true,
+      "setable": false,
+      "uiComponent": null,
+      "insights": true,
+      "insightsTitleTrue": {
+        "en": "Afterrun started"
+      },
+      "insightsTitleFalse": {
+        "en": "Afterrun stopped"
+      }
+    },
+    "thermostat_state_force_heat_history": {
+      "type": "boolean",
+      "title": {
+        "en": "Force heat history"
+      },
+      "icon": "/assets/thermostat_state.svg",
+      "getable": true,
+      "setable": false,
+      "uiComponent": null,
+      "insights": true,
+      "insightsTitleTrue": {
+        "en": "Forced heating started"
+      },
+      "insightsTitleFalse": {
+        "en": "Forced heating stopped"
+      }
+    },
+    "thermostat_state_heating_history": {
+      "type": "boolean",
+      "title": {
+        "en": "Heating history"
+      },
+      "icon": "/assets/thermostat_state.svg",
+      "getable": true,
+      "setable": false,
+      "uiComponent": null,
+      "insights": true,
+      "insightsTitleTrue": {
+        "en": "Heating started"
+      },
+      "insightsTitleFalse": {
+        "en": "Heating stopped"
+      }
+    },
     "thermostat_state_humidity": {
       "type": "boolean",
       "icon": "/assets/moisture.svg",
@@ -16012,6 +16079,23 @@
       "getable": true,
       "setable": false,
       "uiComponent": "sensor"
+    },
+    "thermostat_state_idle_history": {
+      "type": "boolean",
+      "title": {
+        "en": "Idle history"
+      },
+      "icon": "/assets/thermostat_state.svg",
+      "getable": true,
+      "setable": false,
+      "uiComponent": null,
+      "insights": true,
+      "insightsTitleTrue": {
+        "en": "Thermostat became idle"
+      },
+      "insightsTitleFalse": {
+        "en": "Thermostat left idle"
+      }
     },
     "thermostat_state_IdleHeat": {
       "type": "enum",

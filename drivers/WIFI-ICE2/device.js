@@ -3,6 +3,13 @@ const Homey = require('homey');
 const http = require('node:http');
 const util = require('../../lib/util');
 
+const STATE_HISTORY_CAPABILITIES = {
+    Idle: 'thermostat_state_idle_history',
+    Heating: 'thermostat_state_heating_history',
+    Afterrun: 'thermostat_state_afterrun_history',
+    'Force heat': 'thermostat_state_force_heat_history',
+};
+
 module.exports = class MyDevice extends Homey.Device {
 
     async onInit() {
@@ -25,6 +32,12 @@ module.exports = class MyDevice extends Homey.Device {
         //Load settings
         await this.loadSettings();
         await this.syncSnowCapabilities();
+
+        for (const capability of Object.values(STATE_HISTORY_CAPABILITIES)) {
+            if (!this.hasCapability(capability)) {
+                await this.addCapability(capability);
+            }
+        }
 
         this.refreshStateLoop();
     }
@@ -71,6 +84,23 @@ module.exports = class MyDevice extends Homey.Device {
                 await this.addCapability(capability);
             } else if (!snowMode && this.hasCapability(capability)) {
                 await this.removeCapability(capability);
+            }
+        }
+    }
+
+    async updateThermostatState(state) {
+        if (!Object.prototype.hasOwnProperty.call(STATE_HISTORY_CAPABILITIES, state)) {
+            return;
+        }
+
+        if (this.getCapabilityValue('thermostat_state_IdleHeatAfterrunForceHeat') !== state) {
+            await this.setCapabilityValue('thermostat_state_IdleHeatAfterrunForceHeat', state);
+        }
+
+        for (const [value, capability] of Object.entries(STATE_HISTORY_CAPABILITIES)) {
+            const active = state === value;
+            if (this.getCapabilityValue(capability) !== active) {
+                await this.setCapabilityValue(capability, active);
             }
         }
     }
@@ -132,7 +162,7 @@ module.exports = class MyDevice extends Homey.Device {
                     this.setCapabilityValue('measure_temperature.external', parsedData.externalTemperature).catch(this.error);
 
                     // Leser state fra api/status
-                    this.setCapabilityValue('thermostat_state_IdleHeatAfterrunForceHeat', parsedData.state).catch(this.error);
+                    this.updateThermostatState(parsedData.state).catch(this.error);
 
                     // Leser ground og humidity sensor hvis operating mode er snow
                     if (String(this.OperatingMode) === '0') {
