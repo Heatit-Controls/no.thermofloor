@@ -6,7 +6,7 @@
     "en": "Heatit Controls"
   },
   "brandColor": "#cc3333",
-  "version": "4.5.6",
+  "version": "4.5.7",
   "compatibility": ">=12.2.0",
   "platforms": [
     "local",
@@ -11785,48 +11785,48 @@
             "index": 3,
             "size": 1
           },
-          "value": "0",
+          "value": "1",
           "values": [
             {
               "id": "0",
               "label": {
-                "en": "10KΩ (Default)"
+                "en": "6.8KΩ"
               }
             },
             {
               "id": "1",
               "label": {
-                "en": "12KΩ"
+                "en": "10KΩ (Default)"
               }
             },
             {
               "id": "2",
               "label": {
-                "en": "15KΩ"
+                "en": "12KΩ"
               }
             },
             {
               "id": "3",
               "label": {
-                "en": "22KΩ"
+                "en": "15KΩ"
               }
             },
             {
               "id": "4",
               "label": {
-                "en": "33KΩ"
+                "en": "22KΩ"
               }
             },
             {
               "id": "5",
               "label": {
-                "en": "47KΩ"
+                "en": "33KΩ"
               }
             },
             {
               "id": "6",
               "label": {
-                "en": "6.8KΩ"
+                "en": "47KΩ"
               }
             },
             {
@@ -12128,7 +12128,7 @@
           },
           "value": 5,
           "attr": {
-            "min": 1,
+            "min": 0,
             "max": 10
           }
         },
