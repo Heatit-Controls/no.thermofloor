@@ -224,15 +224,12 @@ module.exports = class MyDevice extends Homey.Device {
         } else if (settingSensorMode == 1) {
             //1 = Internal sensor(A) (Default)
             this.setCapabilityValue('measure_temperature', thermostatData.internalTemperature).catch(this.error);
-        } else if (settingSensorMode == 2) {
-            //2 = Internal sensor & floor sensor limitation(AF)
-            this.setCapabilityValue('measure_temperature', (thermostatData.internalTemperature + thermostatData.floorTemperature) / 2).catch(this.error);
         } else if (settingSensorMode == 3) {
             //3 = External sensor(A2)
             this.setCapabilityValue('measure_temperature', thermostatData.externalTemperature).catch(this.error);
         } else if (settingSensorMode == 4) {
-            //4 = External sensor & floor sensor limitation(A2F)
-            this.setCapabilityValue('measure_temperature', (thermostatData.externalTemperature + thermostatData.floorTemperature) / 2).catch(this.error);
+            //4 = External sensor(A2F)
+            this.setCapabilityValue('measure_temperature', thermostatData.externalTemperature2).catch(this.error);
         } else {
             //1 = Internal sensor(A) (Default)
             this.setCapabilityValue('measure_temperature', thermostatData.internalTemperature).catch(this.error);
